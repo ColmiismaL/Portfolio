@@ -17,6 +17,9 @@ concurrency:
 
 jobs:
   deploy:
+    # 복원 직전 커밋에서 넘어오는 이번 배포에만 2023년 원본 빌드를 사용합니다.
+    env:
+      RESTORE: ${{ github.event.before == '9689a8c2c8f0b577df0e2461cea4eaf48375a021' }}
     runs-on: ubuntu-latest
 
     environment:
@@ -28,8 +31,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Restore November 2023 site
+        if: env.RESTORE == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: 3d5aca86c94321e099a9f8ab947f6a38621f8ffa
+          path: dist
+          persist-credentials: false
+
       # 프로젝트에 필요한 Node.js 준비
       - name: Setup Node
+        if: env.RESTORE != 'true'
         uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -37,9 +49,11 @@ jobs:
 
       # 의존성 설치 및 배포용 파일 생성
       - name: Install dependencies
+        if: env.RESTORE != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: Build
+        if: env.RESTORE != 'true'
         run: yarn vite build --base=/Portfolio/
 
       # 완성된 dist 폴더를 Pages에 배포
