@@ -4,8 +4,8 @@
 
 ---
 
-- 📲 Mobile:
-- 📧 E-mail:
+- 📲 Mobile:  
+- 📧 E-mail:  
 
 - 😍 Github: [https://github.com/ColmiismaL](https://github.com/ColmiismaL)
 
@@ -21,9 +21,9 @@ React,Redux toolkit을 사용한 앱 개발 및 배포 경험이 있습니다. �
 
 ## Stacks
 
-**[ 프로그래밍 언어 ]** Javascript, Typescript, HTML, CSS
+**[ 프로그래밍 언어 ]**  Javascript, Typescript, HTML, CSS
 
-**[ 프레임워크 & 라이브러리 ]** React, Redux, Vite
+**[ 프레임워크 & 라이브러리 ]**  React, Redux, Vite
 
 **[ Others ]** Git, AWS(S3), Postman, Notion
 
@@ -37,7 +37,7 @@ React,Redux toolkit을 사용한 앱 개발 및 배포 경험이 있습니다. �
 
 ### 일요시네마
 
-추천영화(예고편) 별점/댓글 프로젝트 / 넷플릭스나 와챠 미디어와 같은 리뷰 사이트와 유사한 형식 ( 📎 [배포](http://main-project-vite.s3-website.ap-northeast-2.amazonaws.com/) | [깃헙](https://github.com/codestates-seb/seb45_main_001) )
+추천영화(예고편) 별점/댓글 프로젝트 / 넷플릭스나 와챠 미디어와 같은 리뷰 사이트와 유사한 형식 ( 📎  [배포](http://main-project-vite.s3-website.ap-northeast-2.amazonaws.com/) | [깃헙](https://github.com/codestates-seb/seb45_main_001)  )
 
 **[팀원, 프론트] javascript, typescript, React, Redux, Redux toolkit, Vite, AWS(S3), Styled-components, axios**
 
@@ -47,7 +47,7 @@ React,Redux toolkit을 사용한 앱 개발 및 배포 경험이 있습니다. �
 - 초기엔 webpack을 썼으나 최종적으로는 Vite를 사용해서 S3로 배포
 - 상태관리는 Redux를 사용
 - meta나 strong 등을 사용해 기초적인 seo 최적화를 시도
--
+- 
 
 ---
 
@@ -62,7 +62,3 @@ React,Redux toolkit을 사용한 앱 개발 및 배포 경험이 있습니다. �
 - 협업 프로젝트 2회 진행
 
 ---
-
-## 포트폴리오 개발 안내
-
-실행·검증 방법과 후속 디자인 작업 계획은 [개발 안내](docs/development.md)를 참고하세요.
