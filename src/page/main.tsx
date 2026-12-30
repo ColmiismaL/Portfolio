@@ -1,17 +1,12 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
+import { useState } from 'react';
 import Stackcom from '../component/stack';
 import Projectcom from '../component/project';
 import Educom from '../component/edu';
 import Introcom from '../component/int';
-import { useDispatch, useSelector } from 'react-redux';
-import { DataState } from '../slice/authslice';
-import Project1 from '../component/pro1more';
-import Project2 from '../component/pro2more';
-import { useState, useEffect } from 'react';
+import ProjectDetail from '../component/projectDetail';
 import InstructionPopup from '../component/instructionpopup';
-import 'prismjs';
-import 'prismjs/themes/prism-okaidia.css';
-import { updateActiveProject } from '../slice/authslice';
+import type { ProjectId } from '../component/projectStyles';
 
 const Container = styled.div`
   display: flex;
@@ -57,69 +52,46 @@ const Subtitle = styled.h2`
   color: #666;
 `;
 
-const Paragraph = styled.p`
-  font-size: 1em;
-  line-height: 1.6em;
-  color: #333;
-`;
-
 const Section = styled.section`
   margin-bottom: 30px;
 `;
 
-const Gitcat = styled.img`
-  height: 20px;
-  width: 20px;
-`;
-
-function Mainpage() {
-  const [showPopup, setShowPopup] = useState(true);
-
-  const activeProject = useSelector(
-    (state: { data: DataState }) => state.data.activeProject,
-  );
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShowPopup(false), 6000); // 5초 후에 팝업을 숨김
-    return () => clearTimeout(timer); // 컴포넌트가 언마운트되면 타이머를 정리
-  }, []);
+export default function Mainpage() {
+  const [activeProject, setActiveProject] = useState<ProjectId | null>(null);
 
   return (
     <Container>
-      {showPopup && <InstructionPopup />}
+      <InstructionPopup />
       <Card>
         <LeftSection>
           <Title>서강의</Title>
           <Subtitle>프론트엔드 개발자</Subtitle>
-          <Introcom></Introcom>
+          <Introcom />
         </LeftSection>
         <RightSection>
-          {
-            {
-              null: (
-                <>
-                  <Section>
-                    <Subtitle>스택 & 기술</Subtitle>
-                    <Stackcom />
-                  </Section>
-                  <Section>
-                    <Subtitle>프로젝트</Subtitle>
-                    <Projectcom />
-                  </Section>
-                  <Section>
-                    <Subtitle>교육</Subtitle>
-                    <Educom />
-                  </Section>
-                </>
-              ),
-              1: <Project1 />,
-              2: <Project2 />,
-            }[activeProject || 'null'] // 현재 활성화된 프로젝트에 따라 렌더링할 컴포넌트를 선택합니다.
-          }
+          {activeProject ? (
+            <ProjectDetail
+              project={activeProject}
+              onBack={() => setActiveProject(null)}
+            />
+          ) : (
+            <>
+              <Section>
+                <Subtitle>스택 & 기술</Subtitle>
+                <Stackcom />
+              </Section>
+              <Section>
+                <Subtitle>프로젝트</Subtitle>
+                <Projectcom onSelect={setActiveProject} />
+              </Section>
+              <Section>
+                <Subtitle>교육</Subtitle>
+                <Educom />
+              </Section>
+            </>
+          )}
         </RightSection>
       </Card>
     </Container>
   );
 }
-
-export default Mainpage;

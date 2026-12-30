@@ -1,6 +1,6 @@
 import { styled } from 'styled-components';
 import Javascript from '../asset/Javascript.svg';
-import React from '../asset/React.svg';
+import ReactLogo from '../asset/React.svg';
 import Typescript from '../asset/Typescript.svg';
 import HTML5 from '../asset/HTML5.svg';
 import CSS3 from '../asset/CSS3.svg';
@@ -24,58 +24,26 @@ const Stackli = styled.li`
   list-style-type: none;
 `;
 
-const Javascriptimg = styled.img``;
+const skills = [
+  ['Javascript', Javascript],
+  ['React', ReactLogo],
+  ['Typescript', Typescript],
+  ['HTML5', HTML5],
+  ['CSS3', CSS3],
+  ['Redux', Redux],
+  ['Vite', Vite],
+  ['Git', Git],
+  ['Amazon S3', Amazon_S3],
+] as const;
 
-const Amazonimg = styled.img``;
-
-const Reactimg = styled.img``;
-
-const Reduximg = styled.img``;
-
-const Htmlimg = styled.img``;
-
-const Css3img = styled.img``;
-
-const Gitimg = styled.img``;
-
-const Typescriptimg = styled.img``;
-
-const Viteimg = styled.img``;
-
-function Stackcom() {
+export default function Stackcom() {
   return (
-    <>
-      <Stack>
-        <Stackli>
-          <Javascriptimg src={Javascript} alt="Javascript"></Javascriptimg>
+    <Stack>
+      {skills.map(([name, icon]) => (
+        <Stackli key={name}>
+          <img src={icon} alt={name} />
         </Stackli>
-        <Stackli>
-          <Reactimg src={React} alt="React"></Reactimg>
-        </Stackli>
-        <Stackli>
-          <Typescriptimg src={Typescript} alt="Typescript"></Typescriptimg>
-        </Stackli>
-        <Stackli>
-          <Htmlimg src={HTML5} alt="HTML5"></Htmlimg>
-        </Stackli>
-        <Stackli>
-          <Css3img src={CSS3} alt="CSS3"></Css3img>
-        </Stackli>
-        <Stackli>
-          <Reduximg src={Redux} alt="Redux"></Reduximg>
-        </Stackli>
-        <Stackli>
-          <Viteimg src={Vite} alt="Vite"></Viteimg>
-        </Stackli>
-        <Stackli>
-          <Gitimg src={Git} alt="Git"></Gitimg>
-        </Stackli>
-        <Stackli>
-          <Amazonimg src={Amazon_S3} alt="Amazon S3"></Amazonimg>
-        </Stackli>
-      </Stack>
-    </>
+      ))}
+    </Stack>
   );
 }
-
-export default Stackcom;

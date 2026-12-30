@@ -10,18 +10,6 @@ const Paragraph = styled.p`
   color: #333;
 `;
 
-const Gitcat = styled.img`
-  margin-left: 5px;
-  height: 1rem;
-  width: 1rem;
-`;
-
-const Projecttitle = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-`;
-
 function Educom() {
   return (
     <Education>

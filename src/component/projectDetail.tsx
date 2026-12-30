@@ -1,9 +1,6 @@
-import { styled } from 'styled-components';
-import { useDispatch } from 'react-redux';
-import { updateActiveProject } from '../slice/authslice';
+import styled from 'styled-components';
 import Code from './highlight';
-
-const Project = styled.div``;
+import { ProjectButton, ProjectRow, type ProjectId } from './projectStyles';
 
 const Paragraph = styled.p`
   font-size: 0.9em;
@@ -16,55 +13,36 @@ const Subtitle = styled.h2`
   color: #666;
 `;
 
-const Projectwrap = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-`;
+interface DetailProps {
+  project: ProjectId;
+  onBack: () => void;
+}
 
-const Projectwrap2 = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-`;
-
-const Projectbutton = styled.button`
-  width: 80px;
-  height: 32px;
-  background-color: #ffbb00;
-  color: #1d1d1d;
-  border: none;
-  text-align: center;
-  align-items: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 12px;
-  margin: 4px 2px;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background-color 0.3s;
-  margin-right: 5%;
-
-  &:hover {
-    background-color: #ffd76a;
-  }
-`;
-
-function Project1() {
-  const dispatch = useDispatch();
-  const handleButtonClick = () => {
-    dispatch(updateActiveProject(null));
-  };
-
+export default function ProjectDetail({ project, onBack }: DetailProps) {
   return (
-    <Project>
-      <Projectwrap>
-        <Projectwrap2>
-          <Subtitle>일요시네마</Subtitle>
-        </Projectwrap2>
-        <Projectbutton onClick={handleButtonClick}>돌아가기</Projectbutton>
-      </Projectwrap>
+    <div>
+      <ProjectRow>
+        <Subtitle>
+          {project === 'cinema' ? '일요시네마' : 'Next.js 써보기'}
+        </Subtitle>
+        <ProjectButton onClick={onBack}>돌아가기</ProjectButton>
+      </ProjectRow>
+      {project === 'cinema' ? (
+        <CinemaIssues />
+      ) : (
+        <Paragraph>
+          <br />
+          넥스트 js를 사용하여 서버와 프론트 간의 연결 공부 <br />
+          프로젝트 기간 : 2023.10.07 ~ 2023..
+        </Paragraph>
+      )}
+    </div>
+  );
+}
+
+function CinemaIssues() {
+  return (
+    <>
       <Paragraph>
         <br />
         영화 소개(예고편), 유튜브 요약본!! /별점/리뷰 사이트 <br />팀 명 :
@@ -76,6 +54,7 @@ function Project1() {
         1. 스타일드 컴포넌트 관련 props 이슈
       </Paragraph>
       <Code
+        language="lasso"
         codeInput={`const HeaderStyle = styled.header<{ $scrolled: boolean }>'
         background-color: \${(props) =>
           props.$scrolled ? '#1d1d1d' : 'transparent'};
@@ -92,6 +71,7 @@ function Project1() {
         2. typescript의 type을 any로 설정하는 부분
       </Paragraph>
       <Code
+        language="perl"
         codeInput={`"@typescript-eslint/no-explicit-any": "warn",
 "no-unused-vars": "off",
 "@typescript-eslint/no-unused-vars": "warn",`}
@@ -108,6 +88,7 @@ function Project1() {
         3. seo와 웹표준화 등과 관련한 이슈
       </Paragraph>
       <Code
+        language="abnf"
         codeInput={` <meta charset="UTF-8" />
 <meta name="title" content="일요시네마" />
 <meta name="description" content="추천영화(예고편) 별점/댓글 프로젝트" />
@@ -123,8 +104,6 @@ function Project1() {
         seo 최적화와 웹표준화 등을 시도하려 했었으며 meta 부분을 만들고
         section이나 title등 웹표준화 등을 시도하려고 하는 중입니다.
       </Paragraph>
-    </Project>
+    </>
   );
 }
-
-export default Project1;

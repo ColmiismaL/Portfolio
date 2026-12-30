@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 const PopupContainer = styled.div`
@@ -25,13 +25,19 @@ const Message = styled.p`
   color: #666;
 `;
 
-const InstructionPopup: React.FC = () => {
+function InstructionPopup() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(false), 6000);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
   return (
     <PopupContainer>
       <Title>How to Use</Title>
       <Message>주황색 부분은 상호작용 가능한 부분입니다.</Message>
     </PopupContainer>
   );
-};
+}
 
 export default InstructionPopup;
