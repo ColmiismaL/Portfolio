@@ -68,7 +68,7 @@ export default function Mainpage() {
           <Subtitle>프론트엔드 개발자</Subtitle>
           <Introcom />
         </LeftSection>
-        <RightSection>
+        <RightSection key={activeProject ?? 'list'}>
           {activeProject ? (
             <ProjectDetail
               project={activeProject}

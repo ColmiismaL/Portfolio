@@ -1,5 +1,8 @@
 import styled from 'styled-components';
-export type ProjectId = 'cinema' | 'next';
+export type ProjectId = 'cinema' | 'next' | 'portfolio';
+
+export const refactorCommit =
+  'https://github.com/ColmiismaL/Portfolio/commit/bfa84174a54272c98afef2448cad92b7757ec6c7';
 
 export const ProjectRow = styled.div`
   display: flex;

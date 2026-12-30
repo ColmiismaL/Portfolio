@@ -35,14 +35,14 @@ const Component = styled.div`
 
 interface CodeProps {
   codeInput: string;
-  language: 'lasso' | 'perl' | 'abnf';
+  language: 'lasso' | 'perl' | 'abnf' | 'plaintext';
 }
 
 export default function Code({ codeInput, language }: CodeProps) {
   const code = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = code.current;
-    if (!element) return;
+    if (!element || language === 'plaintext') return;
     element.textContent = codeInput;
     delete element.dataset.highlighted;
     hljs.highlightElement(element);
@@ -51,7 +51,11 @@ export default function Code({ codeInput, language }: CodeProps) {
   return (
     <Component>
       <pre>
-        <code className={`language-${language}`} ref={code} />
+        {language === 'plaintext' ? (
+          <code className="hljs">{codeInput}</code>
+        ) : (
+          <code className={`language-${language}`} ref={code} />
+        )}
       </pre>
     </Component>
   );

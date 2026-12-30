@@ -2,7 +2,12 @@ import { styled } from 'styled-components';
 import gitcatpng from '../asset/gitcat.png';
 import linkpng from '../asset/link.png';
 import { useRef, type MouseEvent } from 'react';
-import { ProjectButton, ProjectRow, type ProjectId } from './projectStyles';
+import {
+  ProjectButton,
+  ProjectRow,
+  refactorCommit,
+  type ProjectId,
+} from './projectStyles';
 
 const previews = [
   'https://user-images.githubusercontent.com/129961035/268938150-9332c02b-38ff-46e9-aaea-6c2fc07b2819.gif',
@@ -129,6 +134,25 @@ export default function Projectcom({
           </Paragraph>
         </ProjectInfo>
         <ProjectButton onClick={() => onSelect('next')}>
+          이슈 보기
+        </ProjectButton>
+      </ProjectRow>
+      <ProjectRow>
+        <ProjectInfo>
+          <ProjectTitle>
+            <Paragraph>포트폴리오 리팩토링</Paragraph>
+            <a href="https://github.com/ColmiismaL/Portfolio">
+              <LinkIcon src={gitcatpng} alt="포트폴리오 저장소" />
+            </a>
+            <a href={refactorCommit}>
+              <LinkIcon src={linkpng} alt="리팩토링 변경 내역" />
+            </a>
+          </ProjectTitle>
+          <Paragraph>
+            &nbsp;기존 화면을 유지하며 JavaScript 용량 74% 절감
+          </Paragraph>
+        </ProjectInfo>
+        <ProjectButton onClick={() => onSelect('portfolio')}>
           이슈 보기
         </ProjectButton>
       </ProjectRow>

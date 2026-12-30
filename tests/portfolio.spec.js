@@ -5,7 +5,8 @@ test('프로젝트 상세와 목록을 반복해서 오갈 수 있다', async ({
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
   const buttons = page.getByRole('button', { name: '이슈 보기' });
-  await expect(buttons).toHaveCount(2);
+  const titles = ['일요시네마', 'Next.js 써보기', '포트폴리오 리팩토링'];
+  await expect(buttons).toHaveCount(titles.length);
   await expect(page.locator('li img')).toHaveCount(9);
   await expect
     .poll(() =>
@@ -14,16 +15,22 @@ test('프로젝트 상세와 목록을 반복해서 오갈 수 있다', async ({
         .evaluateAll((images) => images.every((img) => img.naturalWidth > 0)),
     )
     .toBe(true);
-  for (const index of [0, 1, 0]) {
+  for (const index of [0, 1, 2, 0]) {
     await buttons.nth(index).click();
     await expect(
       page.getByRole('heading', {
-        name: index === 0 ? '일요시네마' : 'Next.js 써보기',
+        name: titles[index],
       }),
     ).toBeVisible();
-    await expect(page.locator('code.hljs')).toHaveCount(index === 0 ? 3 : 0);
+    await expect(page.locator('code.hljs')).toHaveCount([3, 0, 2][index]);
+    if (index === 2) {
+      await expect(page.getByText(/1,198 KB → 307 KB/)).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'GitHub에서 변경 내역 보기' }),
+      ).toHaveAttribute('href', /Portfolio\/commit\/bfa8417/);
+    }
     await page.getByRole('button', { name: '돌아가기' }).click();
-    await expect(buttons).toHaveCount(2);
+    await expect(buttons).toHaveCount(titles.length);
   }
   expect(errors).toEqual([]);
 });
