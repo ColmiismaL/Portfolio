@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -53,7 +54,23 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          name: portfolio-${{ github.run_attempt }}
+
+      # 브랜치 기본 배포가 활성화된 경우, 같은 커밋의 Jekyll 배포가 dist를 덮어쓰지 않도록 한다.
+      - name: Wait for concurrent GitHub Pages build
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while true; do
+            pending=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status != "completed")] | length')
+            if [ "$pending" = 0 ]; then break; fi
+            sleep 5
+          done
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: portfolio-${{ github.run_attempt }}
