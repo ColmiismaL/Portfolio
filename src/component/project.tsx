@@ -156,6 +156,20 @@ export default function Projectcom({
           이슈 보기
         </ProjectButton>
       </ProjectRow>
+      <ProjectRow>
+        <ProjectInfo>
+          <ProjectTitle>
+            <Paragraph>Photo to ASCII</Paragraph>
+          </ProjectTitle>
+          <Paragraph>
+            &nbsp;자체 이미지 변환 알고리즘 구현 · ASCII 썸네일 데이터 크기
+            98.04% 감소
+          </Paragraph>
+        </ProjectInfo>
+        <ProjectButton onClick={() => onSelect('ascii')}>
+          이슈 보기
+        </ProjectButton>
+      </ProjectRow>
     </>
   );
 }

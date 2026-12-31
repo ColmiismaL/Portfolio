@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import Code from './highlight';
+import AsciiIssues from './asciiIssues';
 import {
   ProjectButton,
   ProjectRow,
@@ -27,6 +28,7 @@ const details = {
   cinema: { title: '일요시네마', Issues: CinemaIssues },
   next: { title: 'Next.js 써보기', Issues: NextIssues },
   portfolio: { title: '포트폴리오 리팩토링', Issues: PortfolioIssues },
+  ascii: { title: 'Photo to ASCII', Issues: AsciiIssues },
 } satisfies Record<ProjectId, { title: string; Issues: React.ComponentType }>;
 
 export default function ProjectDetail({ project, onBack }: DetailProps) {

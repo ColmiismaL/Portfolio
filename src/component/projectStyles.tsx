@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-export type ProjectId = 'cinema' | 'next' | 'portfolio';
+export type ProjectId = 'cinema' | 'next' | 'portfolio' | 'ascii';
 
 export const refactorCommit =
   'https://github.com/ColmiismaL/Portfolio/commit/bfa84174a54272c98afef2448cad92b7757ec6c7';
